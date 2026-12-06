@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Nostre Attività · Clan Zigo Zago (AGESCI Ferrara 6)</title>
+  <meta name="description" content="Servizi dell'anno, Babbo Natale, Cena di Natale, Uscite, Route e Calendario del Clan Zigo Zago · AGESCI Ferrara 6." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-clan.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel:wght@700;800&family=Outfit:wght@700;800;900&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header solid">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Clan Zigo Zago Home">
+        <img src="assets/logo-clan.svg" alt="" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-title">CLAN ZIGO ZAGO</span>
+          <span class="brand-sub">AGESCI · Ferrara 6</span>
+        </span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Navigazione principale">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Home page</a></li>
+          <li><a href="attivita.html" class="nav-link active" aria-current="page">Attività</a></li>
+          <li><a href="index.html#presentazione" class="nav-link">Presentazione</a></li>
+        </ul>
+
+        <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Cerca nel sito" title="Cerca (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Pagina Attività -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="hero-badge" style="margin-bottom:0.75rem;">📢 Radio Campo · Clan Zigo Zago</span>
+        <h1>Le Nostre Attività</h1>
+        <p>
+          Servizi settimanali, iniziative di autofinanziamento per la Route e il calendario condiviso del Gruppo Ferrara 6.
+        </p>
+
+        <div class="quick-nav-pills" aria-label="Scorciatoie sezioni">
+          <a href="#servizi" class="quick-pill">🤝 Servizi dell'anno</a>
+          <a href="#iniziative-natale" class="quick-pill">🎄 Iniziative di Natale</a>
+          <a href="#calendario" class="quick-pill">📅 Il Nostro Calendario</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. I Servizi che svolgiamo quest'anno -->
+    <section class="section" id="servizi">
+      <div class="container">
+        <span class="section-eyebrow">Impegno nella Comunità</span>
+        <h2 class="section-heading">I servizi che svolgiamo quest'anno</h2>
+        <p class="section-lead">
+          Il servizio individuale è un impegno volontario rivolto alla comunità che ogni anno ogni membro del Clan si prende, dedicandogli un paio di ore a settimana.
+        </p>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. Iniziative Natalizie & Autofinanziamento Route -->
+    <section class="section section-alt" id="iniziative-natale">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Autofinanziamento Route</span>
+            <h2 class="section-heading" style="margin-bottom:0;">Iniziative speciali di Dicembre</h2>
+          </div>
+        </div>
+
+        <div class="events-showcase">
+          <!-- Card Babbo Natale -->
+          <article class="event-card">
+            <div class="event-card-header festive">
+              <span class="event-tag">🎅 24 Dicembre · 17:00 – 21:00</span>
+              <h3>Babbo Natale</h3>
+              <p class="event-when">Consegna dei regali a domicilio con Babbo Natale e gli Elfi</p>
+            </div>
+
+            <div class="event-body">
+              <p style="margin:0;">
+                Come ogni anno tutti noi aspettiamo solo una cosa: aprire i regali che ha portato Babbo Natale. Quest'anno c'è una novità: <strong>il Clan si tingerà di rosso e consegnerà i vostri regali!</strong> 🎁
+              </p>
+
+              <div>
+                <h4 class="event-block-title">Ecco come funziona</h4>
+                <ul class="event-timeline">
+                  <li>
+                    <span aria-hidden="true">🎅</span>
+                    <span>La sera del <strong>24 dicembre dalle 17 alle 21</strong> passeremo per le case vestiti da Babbo Natale insieme agli Elfi.</span>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">🎁</span>
+                    <span>Poco prima di entrare ci darete i regali incartati, che riconsegneremo direttamente in mano ai bambini una volta entrati.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="event-block-title">💰 Quota di iscrizione</h4>
+                <div class="quota-pill" style="width:100%;">
+                  <span>Offerta libera (da consegnare all'arrivo dei ragazzi)</span>
+                  <span class="quota-price">da 10 €</span>
+                </div>
+                <p style="margin:0.5rem 0 0;font-size:0.86rem;color:var(--text-muted);">
+                  Tutto il ricavato fa parte dell'autofinanziamento del Clan in vista della Route.
+                </p>
+              </div>
+
+              <div class="notice-banner">
+                <strong>⚠️ Molto importante:</strong> per motivi di organizzazione è necessario prenotare compilando il modulo Google dedicato.
+              </div>
+
+              <div class="event-footer-actions">
+                <a href="#" id="btnFormBabboNatale" class="btn btn-gold">Compila il modulo 🎁</a>
+                <a href="tel:+393703532328" class="contact-chip">📞 Federico: 370 353 2328</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card Cena di Natale -->
+          <article class="event-card">
+            <div class="event-card-header">
+              <span class="event-tag">🎄 Sabato 19 Dicembre</span>
+              <h3>Cena di Natale Scout</h3>
+              <p class="event-when">Parrocchia di San Giuseppe Lavoratore · Via Domenico Panetti 3, Ferrara</p>
+            </div>
+
+            <div class="event-body">
+              <p style="margin:0;">
+                Il Natale si avvicina e non vediamo l'ora di festeggiarlo tutti insieme! Vi invitiamo alla <strong>Cena di Natale Scout</strong>.
+              </p>
+
+              <div>
+                <h4 class="event-block-title">Programma della serata</h4>
+                <ul class="event-timeline">
+                  <li>
+                    <span aria-hidden="true">⛪</span>
+                    <span>Dopo la Messa e la fine delle attività: <strong>aperitivo</strong> per scaldare l'atmosfera</span>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">🍝</span>
+                    <span>A seguire: <strong>cena</strong> tutti insieme</span>
+                  </li>
+                  <li>
+                    <span aria-hidden="true">🎁</span>
+                    <span>Dopocena: serata gioco a tema <strong>"Affari Tuoi"</strong>... chi riuscirà a portare a casa il pacco migliore?</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="event-block-title">💰 Quote di partecipazione</h4>
+                <div class="quota-grid">
+                  <div class="quota-pill"><span>0 – 6 anni</span><span class="quota-price">Gratis</span></div>
+                  <div class="quota-pill"><span>7 – 12 anni (L/C)</span><span class="quota-price">5 €</span></div>
+                  <div class="quota-pill"><span>13 – 18 anni (E/G · Nov.)</span><span class="quota-price">10 €</span></div>
+                  <div class="quota-pill"><span>Maggiorenni / Adulti</span><span class="quota-price">15 €</span></div>
+                </div>
+              </div>
+
+              <div class="notice-banner">
+                <strong>⚠️ Importante:</strong> prenotazione <strong>obbligatoria</strong> (senza iscrizione non sarà possibile partecipare). La cena è a scopo di autofinanziamento per la Route estiva. <strong>Entro domenica 13 dicembre</strong> compila il form ed effettua il pagamento.
+              </div>
+
+              <div class="payment-box">
+                <h4 class="event-block-title" style="margin-bottom:0.2rem;">Modalità di pagamento</h4>
+                <div class="copy-row">
+                  <div>
+                    <strong>Bonifico IBAN</strong><br />
+                    <code>IT91M0623013010000030625773</code>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="IT91M0623013010000030625773">Copia IBAN</button>
+                </div>
+                <p style="margin:0;font-size:0.82rem;color:var(--text-muted);">
+                  Intestato a <strong>Agesci Gruppo Ferrara 6</strong> · Causale: <em>"Cena di Natale _cognome nucleo familiare segnato nel modulo_"</em>
+                </p>
+
+                <div class="copy-row">
+                  <div>
+                    <strong>PayPal</strong><br />
+                    <code>ferrara6@emiro.agesci.it</code>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="ferrara6@emiro.agesci.it">Copia Mail</button>
+                </div>
+
+                <p style="margin:0;font-size:0.84rem;color:var(--text);">
+                  <strong>💵 Contanti:</strong> consegnabili ai Rover e alle Scolte in servizio il sabato pomeriggio specificando i partecipanti.
+                </p>
+              </div>
+
+              <div class="event-footer-actions">
+                <a href="#" id="btnFormCenaNatale" class="btn btn-gold">Compila il form ⚜️</a>
+                <a href="tel:+393342096238" class="contact-chip">📞 Mattia: +39 334 209 6238</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Il Nostro Calendario (Google Calendar) -->
+    <section class="section" id="calendario">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Date Ufficiali</span>
+            <h2 class="section-heading" style="margin-bottom:0;">Il Nostro Calendario</h2>
+          </div>
+        </div>
+
+        <div class="calendar-card">
+          <div class="calendar-card-bar">
+            <span class="calendar-account">📅 gruppo.scout.ferrara6@gmail.com</span>
+            <a
+              href="https://calendar.google.com/calendar/embed?src=gruppo.scout.ferrara6%40gmail.com&ctz=Europe%2FRome"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold"
+              style="padding:0.45rem 1rem;font-size:0.85rem;"
+            >
+              Apri in Google Calendar ↗
+            </a>
+          </div>
+          <div class="calendar-frame-wrap">
+            <iframe
+              id="googleCalendarIframe"
+              class="calendar-iframe"
+              title="Calendario AGESCI Ferrara 6"
+              src="https://calendar.google.com/calendar/embed?src=gruppo.scout.ferrara6%40gmail.com&ctz=Europe%2FRome&hl=it&showTitle=0&showPrint=0&showCalendars=0"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="calendar-hint">
+            💡 Se gli eventi non risultano ancora visibili, assicurati che nelle impostazioni di Google Calendar il calendario sia impostato su <strong>"Rendi disponibile pubblicamente"</strong> (oppure aggiorna il link in <code>js/data.js</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="brand">
+          <img src="assets/logo-clan.svg" alt="" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title">CLAN ZIGO ZAGO</span>
+            <span class="brand-sub">AGESCI · Gruppo Ferrara 6</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Home page</a>
+          <a href="attivita.html">Attività</a>
+          <a href="index.html#presentazione">Presentazione</a>
+          <a href="attivita.html#calendario">Calendario</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Clan Zigo Zago · AGESCI Ferrara 6</span>
+        <span>Estote Parati · Buona Strada!</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale di ricerca -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E8A3E" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label for="searchInput" id="searchTitle" class="sr-only">Cerca tra attività e sezioni</label>
+        <input id="searchInput" type="search" placeholder="Cerca servizi, iniziative, uscite..." autocomplete="off" />
+        <button class="filter-btn" id="searchCloseBtn" type="button" style="padding:0.35rem 0.75rem;">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

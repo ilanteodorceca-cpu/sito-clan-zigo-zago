@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clan Zigo Zago · AGESCI Ferrara 6</title>
+  <meta name="description"
+    content="Sito ufficiale del Clan Zigo Zago · AGESCI Gruppo Ferrara 6. Presentazione, Radio Campo, attività, uscite e route." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-clan.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel:wght@700;800&family=Outfit:wght@700;800;900&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Clan Zigo Zago Home">
+        <img src="assets/logo-clan.svg" alt="" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-title">CLAN ZIGO ZAGO</span>
+          <span class="brand-sub">AGESCI · Ferrara 6</span>
+        </span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Navigazione principale">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home page</a></li>
+          <li><a href="attivita.html" class="nav-link">Attività</a></li>
+          <li><a href="#presentazione" class="nav-link">Presentazione</a></li>
+        </ul>
+
+        <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Cerca nel sito" title="Cerca (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Apri menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero con motivo verde a spina di pesce e Giglio AGESCI -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span>⚜️ Branca Rover &amp; Scolte</span>
+        </div>
+
+        <div class="hero-emblem-wrap">
+          <div class="hero-emblem-glow" aria-hidden="true"></div>
+          <img src="assets/logo-clan.svg" alt="Giglio AGESCI Clan Zigo Zago" width="348" height="398" />
+        </div>
+
+        <h1 class="hero-title" aria-label="CLAN ZIGO ZAGO">
+          <span class="c-gold">C</span><span class="c-green">L</span><span class="c-gold">A</span><span
+            class="c-green">N</span>
+          <span class="c-gold">Z</span><span class="c-green">I</span><span class="c-gold">G</span><span
+            class="c-green">O</span>
+          <span class="c-gold">Z</span><span class="c-green">A</span><span class="c-gold">G</span><span
+            class="c-green">O</span>
+        </h1>
+
+        <p class="hero-location">FERRARA 6</p>
+
+        <p class="hero-subtitle">
+          Strada, comunità e servizio. Il punto di riferimento digitale del nostro Clan per restare sempre aggiornati su
+          uscite, route e iniziative.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="attivita.html" class="btn btn-gold">Scopri le Attività →</a>
+          <a href="#presentazione" class="btn btn-outline-light">Presentazione</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Radio Campo / Ultime News -->
+    <section class="radio-section" id="radio-campo" aria-label="Radio Campo Ultime News">
+      <div class="container">
+        <div class="radio-card">
+          <div class="radio-pill">
+            <div class="radio-megaphone" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l18-5v12L3 14v-3z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="radio-pill-head">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>ULTIME NEWS</span>
+              </div>
+              <div class="radio-pill-sub">Radio Campo trasmette novità fresche!</div>
+            </div>
+          </div>
+
+          <div class="radio-feed">
+            <p class="radio-callout">
+              Nella sezione Attività potete rimanere aggiornati con tutte le nostre iniziative e le relative date!
+            </p>
+            <div class="radio-ticker-box" aria-live="polite">
+              <span class="radio-ticker-tag" id="radioTickerTag">Adunata</span>
+              <span id="radioTickerText">Radio Campo è attiva! Controlla le prossime date nella pagina Attività.</span>
+            </div>
+            <div class="adunata-progress-wrap">
+              <div class="adunata-bar" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"
+                aria-label="Stato aggiornamento news">
+                <div class="adunata-bar-fill"></div>
+              </div>
+              <span class="adunata-caption">📢 Adunata! News pronte su Radio Campo...</span>
+            </div>
+          </div>
+
+          <div>
+            <a href="attivita.html" class="btn btn-green">Vai alle date</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Verde & Oro "PRESENTAZIONE" -->
+    <div class="banner-divider">
+      <div class="container">
+        <h2>PRESENTAZIONE</h2>
+      </div>
+    </div>
+
+    <!-- Sezione Presentazione & Foto del primo clan -->
+    <section class="section" id="presentazione">
+      <div class="container origins-grid">
+        <div class="origins-media">
+          <figure class="polaroid-frame">
+            <img src="assets/foto-primo-clan.jpg" alt="Foto del Clan Zigo Zago · Ferrara 6" class="polaroid-img"
+              loading="lazy" />
+            <figcaption class="polaroid-caption">Foto del primo clan</figcaption>
+          </figure>
+        </div>
+
+        <article class="poem-card">
+          <span class="section-eyebrow">Clan Zigo Zago · Ferrara 6</span>
+          <h2 class="section-heading" style="margin-bottom:1.25rem;">Chi siamo </h2>
+
+          <div class="poem-stanzas">
+            <p class="poem-stanza">
+              Siamo il Clan Zigozago e ora ci presentiamo,<br />
+              siamo del gruppo Ferrara 6 che noi tanto amiamo.<br />
+              Zaino sulle spalle e partiamo all'avventura,<br />
+              tra balli, canti, giochi in mezzo alla natura.
+            </p>
+
+            <p class="poem-stanza">
+              I nostri valori sono sulla carta di clan,<br />
+              se vuoi rispettarli, noi ti chiediamo solo di firmar.<br />
+              La nostra carta cambia e cresce insieme a chi la vive,<br />
+              tra mille idee, chiacchiere e proposte sempre attive.
+            </p>
+
+            <p class="poem-stanza">
+              Qui non c'è un capo supremo che comanda a bacchetta,<br />
+              si vota tutti insieme, anche chi ha un po' fretta.<br />
+              Perché la nostra forza è la comunità,<br />
+              dove ognuno ha voce, talento e personalità.
+            </p>
+
+            <p class="poem-stanza">
+              In route viviamo insieme dalla mattina alla sera,<br />
+              tra fatica sulla strada, giochi e momenti di preghiera.<br />
+              Ci mettiamo in gioco aiutando chi ci sta vicino,<br />
+              con gli occhi sempre aperti e un sorriso sul cammino.
+            </p>
+
+            <p class="poem-stanza">
+              Adesso puntiamo a un grande e coraggioso sogno,<br />
+              e per realizzarlo di voi abbiamo bisogno:<br />
+              puntiamo all'estero per la prossima route estiva,<br />
+              una meta lontana che ci gasa e ci motiva!
+            </p>
+
+            <p class="poem-stanza">
+              Per questo ci vedrete in mille iniziative,<br />
+              a inventarci cose nuove con idee sempre creative.
+            </p>
+
+            <p class="poem-stanza">
+              Siamo un po' matti, questo è vero,<br />
+              ma se verrai, un giorno potrai dire: io c'ero!<br />
+              Ti assicuro che ti divertirai troppo,<br />
+              e chissà magari, conoscerai anche Sgobbo.
+            </p>
+
+            <p class="poem-stanza">
+              Se hai letto fino qua e vuoi aiutarci,<br />
+              allora per forza devi venire a trovarci!
+            </p>
+          </div>
+
+          <p class="poem-signature">~Cavalpier</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="brand">
+          <img src="assets/logo-clan.svg" alt="" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-title">CLAN ZIGO ZAGO</span>
+            <span class="brand-sub">AGESCI · Gruppo Ferrara 6</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">Home page</a>
+          <a href="attivita.html">Attività</a>
+          <a href="index.html#presentazione">Presentazione</a>
+          <a href="attivita.html#calendario">Calendario</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> Clan Zigo Zago · AGESCI Ferrara 6</span>
+        <span>Estote Parati · Buona Strada!</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale di ricerca -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E8A3E" stroke-width="2.2"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label for="searchInput" id="searchTitle" class="sr-only">Cerca tra attività e sezioni</label>
+        <input id="searchInput" type="search" placeholder="Cerca attività, date, sezioni..." autocomplete="off" />
+        <button class="filter-btn" id="searchCloseBtn" type="button" style="padding:0.35rem 0.75rem;">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
