@@ -233,17 +233,63 @@
         <div class="calendar-card">
           <div class="calendar-card-bar">
             <span class="calendar-account">📅 gruppo.scout.ferrara6@gmail.com</span>
-            <a
-              href="https://calendar.google.com/calendar/embed?src=gruppo.scout.ferrara6%40gmail.com&ctz=Europe%2FRome"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-gold"
-              style="padding:0.45rem 1rem;font-size:0.85rem;"
-            >
-              Apri in Google Calendar ↗
-            </a>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button
+                type="button"
+                id="calViewToggleBtn"
+                class="cal-nav-btn"
+                style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);"
+              >
+                Vista Google Embed
+              </button>
+              <a
+                href="https://calendar.google.com/calendar/ical/gruppo.scout.ferrara6%40gmail.com/public/basic.ics"
+                class="btn btn-gold"
+                style="padding:0.45rem 1rem;font-size:0.85rem;"
+              >
+                Iscriviti (.ics) ↓
+              </a>
+            </div>
           </div>
-          <div class="calendar-frame-wrap">
+          <!-- Vista Calendario Nativa (zero errori 403 Google Workspace/cookie) -->
+          <div id="nativeCalendarView">
+            <div class="cal-toolbar">
+              <div class="cal-nav-group">
+                <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Mese precedente">←</button>
+                <h3 class="cal-month-label" id="calMonthLabel">Dicembre 2026</h3>
+                <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Mese successivo">→</button>
+              </div>
+              <div class="cal-nav-group">
+                <button type="button" class="cal-nav-btn" id="calTodayBtn">Oggi</button>
+                <span id="calSyncStatus" style="font-size:0.8rem;font-weight:700;color:var(--green-deep);">
+                  Sincronizzazione...
+                </span>
+              </div>
+            </div>
+
+            <div class="cal-layout">
+              <div class="cal-grid-wrap">
+                <div class="cal-weekdays" aria-hidden="true">
+                  <div class="cal-weekday">Lun</div>
+                  <div class="cal-weekday">Mar</div>
+                  <div class="cal-weekday">Mer</div>
+                  <div class="cal-weekday">Gio</div>
+                  <div class="cal-weekday">Ven</div>
+                  <div class="cal-weekday">Sab</div>
+                  <div class="cal-weekday">Dom</div>
+                </div>
+                <div class="cal-days" id="calDaysGrid"></div>
+              </div>
+
+              <aside class="cal-sidebar" aria-live="polite">
+                <h4 class="cal-sidebar-title" id="calSidebarTitle">Eventi del mese</h4>
+                <div class="cal-events-list" id="calEventsList"></div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Vista Google Embed opzionale -->
+          <div class="calendar-frame-wrap" id="googleEmbedView" style="display:none;">
             <iframe
               id="googleCalendarIframe"
               class="calendar-iframe"
@@ -253,7 +299,7 @@
             ></iframe>
           </div>
           <p class="calendar-hint">
-            💡 Se gli eventi non risultano ancora visibili, assicurati che nelle impostazioni di Google Calendar il calendario sia impostato su <strong>"Rendi disponibile pubblicamente"</strong> (oppure aggiorna il link in <code>js/data.js</code>).
+            ✅ Il calendario sopra si sincronizza automaticamente dal feed pubblico di <strong>gruppo.scout.ferrara6@gmail.com</strong> senza passare dai cookie Google del browser (così non dà errore 403 anche con account scolastici o multipli).
           </p>
         </div>
       </div>
