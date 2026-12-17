@@ -1296,6 +1296,7 @@ button {
   font-size: 0.86rem;
   color: var(--green-deep);
 }
+
 /* Native Clan Calendar Grid & Event List */
 .cal-toolbar {
   display: flex;

@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     calendarIframe.src = data.links.googleCalendarEmbed;
   }
 
-   const calDaysGrid = document.getElementById("calDaysGrid");
+  const calDaysGrid = document.getElementById("calDaysGrid");
   const calEventsList = document.getElementById("calEventsList");
   const calMonthLabel = document.getElementById("calMonthLabel");
   const calSidebarTitle = document.getElementById("calSidebarTitle");

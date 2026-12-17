@@ -51,7 +51,6 @@ window.CLAN_DATA = {
     }
   ],
 
-
   // News mostrate a rotazione nel box "ULTIME NEWS · Radio Campo"
   radioCampoNews: [
     {
@@ -70,7 +69,7 @@ window.CLAN_DATA = {
 
   // Servizi individuali svolti quest'anno dai Rover e dalle Scolte
   servizi: [
-    { icon: "📚", nome: "Doposcuola inclusivo (IBO)" },
+    { icon: "📚", nome: "Doposcuola inclusivo (Bo)" },
     { icon: "⛪", nome: "Catechismo" },
     { icon: "🎭", nome: "Teatro con persone disabili" },
     { icon: "🐺", nome: "R/S in servizio lupetti" },
