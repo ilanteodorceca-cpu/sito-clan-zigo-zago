@@ -18,8 +18,39 @@ window.CLAN_DATA = {
     formCenaNatale: "https://forms.gle/ETnz32t74DuhmVDs7",
     // Calendario Google pubblico (puoi sostituirlo quando avrai il nuovo link embed)
     googleCalendarEmbed:
-      "https://calendar.google.com/calendar/embed?src=gruppo.scout.ferrara6%40gmail.com&ctz=Europe%2FRome"
+      "https://calendar.google.com/calendar/embed?src=gruppo.scout.ferrara6%40gmail.com&ctz=Europe%2FRome&hl=it&showTitle=0&showPrint=0&showCalendars=0",
+    googleCalendarIcs:
+      "https://calendar.google.com/calendar/ical/gruppo.scout.ferrara6%40gmail.com/public/basic.ics"
   },
+
+  // Eventi mostrati solo come anteprima locale se aperto senza server Netlify (live si aggiornano da solo!)
+  fallbackCalendarEvents: [
+    {
+      title: "Uscita di Clan a Rimini",
+      startDate: "2026-12-05",
+      endDate: "2026-12-06",
+      allDay: true
+    },
+    {
+      title: "Cena di Natale",
+      startDate: "2026-12-19",
+      endDate: "2026-12-19",
+      allDay: true
+    },
+    {
+      title: "Babbo Natale",
+      startDate: "2026-12-24",
+      endDate: "2026-12-24",
+      allDay: true
+    },
+    {
+      title: "Route invernale",
+      startDate: "2026-12-27",
+      endDate: "2026-12-30",
+      allDay: true
+    }
+  ],
+
 
   // News mostrate a rotazione nel box "ULTIME NEWS · Radio Campo"
   radioCampoNews: [
