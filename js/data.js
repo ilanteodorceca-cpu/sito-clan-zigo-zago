@@ -18,7 +18,7 @@ window.CLAN_DATA = {
     formCenaNatale: "https://forms.gle/ETnz32t74DuhmVDs7",
     // Calendario Google pubblico (puoi sostituirlo quando avrai il nuovo link embed)
     googleCalendarEmbed:
-      "https://calendar.google.com/calendar/u/0?cid=Z3J1cHBvLnNjb3V0LmZlcnJhcmE2QGdtYWlsLmNvbQ"
+      "https://calendar.google.com/calendar/embed?src=gruppo.scout.ferrara6%40gmail.com&ctz=Europe%2FRome"
   },
 
   // News mostrate a rotazione nel box "ULTIME NEWS · Radio Campo"
