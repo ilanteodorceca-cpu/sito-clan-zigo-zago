@@ -141,10 +141,213 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5c. Link Google Forms e iframe Google Calendar configurabili da js/data.js
+  // 5c. Calendario nativo sincronizzato via Netlify Function + toggle Google Embed
   const calendarIframe = document.getElementById("googleCalendarIframe");
   if (calendarIframe && data.links && data.links.googleCalendarEmbed) {
     calendarIframe.src = data.links.googleCalendarEmbed;
+  }
+
+   const calDaysGrid = document.getElementById("calDaysGrid");
+  const calEventsList = document.getElementById("calEventsList");
+  const calMonthLabel = document.getElementById("calMonthLabel");
+  const calSidebarTitle = document.getElementById("calSidebarTitle");
+  const calSyncStatus = document.getElementById("calSyncStatus");
+  const calPrevBtn = document.getElementById("calPrevBtn");
+  const calNextBtn = document.getElementById("calNextBtn");
+  const calTodayBtn = document.getElementById("calTodayBtn");
+  const calViewToggleBtn = document.getElementById("calViewToggleBtn");
+  const nativeCalendarView = document.getElementById("nativeCalendarView");
+  const googleEmbedView = document.getElementById("googleEmbedView");
+
+  if (calViewToggleBtn && nativeCalendarView && googleEmbedView) {
+    let showEmbed = false;
+    calViewToggleBtn.addEventListener("click", () => {
+      showEmbed = !showEmbed;
+      nativeCalendarView.style.display = showEmbed ? "none" : "block";
+      googleEmbedView.style.display = showEmbed ? "block" : "none";
+      calViewToggleBtn.textContent = showEmbed ? "Vista Calendario Clan" : "Vista Google Embed";
+    });
+  }
+
+  if (calDaysGrid && calEventsList && calMonthLabel) {
+    const now = new Date();
+    let viewYear = now.getFullYear();
+    let viewMonth = now.getMonth();
+    let events = Array.isArray(data.fallbackCalendarEvents) ? data.fallbackCalendarEvents : [];
+
+    const toIso = (y, m, d) =>
+      `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+    const formatItalianDate = (iso) => {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Intl.DateTimeFormat("it-IT", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(new Date(y, m - 1, d));
+    };
+
+    const renderCalendar = () => {
+      const monthName = new Intl.DateTimeFormat("it-IT", {
+        month: "long",
+        year: "numeric"
+      }).format(new Date(viewYear, viewMonth, 1));
+      calMonthLabel.textContent = monthName;
+      if (calSidebarTitle) {
+        calSidebarTitle.textContent = `Eventi · ${monthName}`;
+      }
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      // Lunedì = 0 ... Domenica = 6
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+      const todayIso = toIso(now.getFullYear(), now.getMonth(), now.getDate());
+
+      calDaysGrid.innerHTML = "";
+
+      for (let i = 0; i < totalCells; i++) {
+        let cellYear = viewYear;
+        let cellMonth = viewMonth;
+        let dayNum = i - startOffset + 1;
+        let otherMonth = false;
+
+        if (dayNum <= 0) {
+          otherMonth = true;
+          dayNum = prevMonthDays + dayNum;
+          cellMonth -= 1;
+          if (cellMonth < 0) {
+            cellMonth = 11;
+            cellYear -= 1;
+          }
+        } else if (dayNum > daysInMonth) {
+          otherMonth = true;
+          dayNum -= daysInMonth;
+          cellMonth += 1;
+          if (cellMonth > 11) {
+            cellMonth = 0;
+            cellYear += 1;
+          }
+        }
+
+        const cellIso = toIso(cellYear, cellMonth, dayNum);
+        const dayEvents = events.filter(
+          (ev) => cellIso >= ev.startDate && cellIso <= (ev.endDate || ev.startDate)
+        );
+
+        const cell = document.createElement("div");
+        cell.className = "cal-day-cell";
+        if (otherMonth) cell.classList.add("other-month");
+        if (cellIso === todayIso) cell.classList.add("is-today");
+        if (dayEvents.length > 0) cell.classList.add("has-event");
+
+        const numEl = document.createElement("span");
+        numEl.className = "cal-day-num";
+        numEl.textContent = String(dayNum);
+        cell.appendChild(numEl);
+
+        dayEvents.slice(0, 2).forEach((ev, idx) => {
+          const chip = document.createElement("div");
+          chip.className = idx % 2 === 1 ? "cal-event-chip alt" : "cal-event-chip";
+          chip.title = ev.title;
+          chip.textContent = ev.title;
+          cell.appendChild(chip);
+        });
+
+        calDaysGrid.appendChild(cell);
+      }
+
+      // Lista eventi del mese visualizzato
+      const monthStart = toIso(viewYear, viewMonth, 1);
+      const monthEnd = toIso(viewYear, viewMonth, daysInMonth);
+      const monthEvents = events.filter((ev) => {
+        const end = ev.endDate || ev.startDate;
+        return ev.startDate <= monthEnd && end >= monthStart;
+      });
+
+      calEventsList.innerHTML = "";
+      if (monthEvents.length === 0) {
+        calEventsList.innerHTML = `<p style="margin:0;color:var(--text-muted);font-size:0.9rem;">Nessun evento in programma per questo mese.</p>`;
+      } else {
+        monthEvents.forEach((ev) => {
+          const end = ev.endDate || ev.startDate;
+          const dateLabel =
+            end !== ev.startDate
+              ? `${formatItalianDate(ev.startDate)} → ${formatItalianDate(end)}`
+              : formatItalianDate(ev.startDate);
+          const timeLabel = !ev.allDay && ev.startTime ? ` · ${ev.startTime}` : "";
+          const locHtml = ev.location
+            ? `<div class="cal-event-meta">📍 ${escapeHtml(ev.location)}</div>`
+            : "";
+
+          const card = document.createElement("div");
+          card.className = "cal-event-item";
+          card.innerHTML = `
+            <div class="cal-event-date">${escapeHtml(dateLabel + timeLabel)}</div>
+            <div class="cal-event-title">${escapeHtml(ev.title)}</div>
+            ${locHtml}
+          `;
+          calEventsList.appendChild(card);
+        });
+      }
+    };
+
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener("click", () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar();
+      });
+    }
+
+    if (calNextBtn) {
+      calNextBtn.addEventListener("click", () => {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar();
+      });
+    }
+
+    if (calTodayBtn) {
+      calTodayBtn.addEventListener("click", () => {
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        renderCalendar();
+      });
+    }
+
+    renderCalendar();
+
+    // Carica gli eventi live dalla Netlify Function (/.netlify/functions/calendar)
+    fetch("/.netlify/functions/calendar")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((payload) => {
+        if (payload && Array.isArray(payload.events)) {
+          events = payload.events;
+          renderCalendar();
+          if (calSyncStatus) {
+            calSyncStatus.textContent = "● Sincronizzato da Google Calendar";
+          }
+        }
+      })
+      .catch(() => {
+        if (calSyncStatus) {
+          calSyncStatus.textContent =
+            window.location.protocol === "file:"
+              ? "Anteprima locale (live si aggiorna da Netlify)"
+              : "Modalità offline · usa Iscriviti (.ics)";
+        }
+      });
   }
 
   const bindFormButton = (btnId, url) => {
